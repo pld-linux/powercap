@@ -10,6 +10,7 @@ Source0:	https://github.com/powercap/powercap/archive/v%{version}/%{name}-%{vers
 # Source0-md5:	9fb72f690f24c8610959e403bebe2a04
 URL:		https://github.com/powercap/powercap
 BuildRequires:	cmake >= 3.12
+BuildRequires:	gcc >= 5:3.2
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -28,7 +29,7 @@ Power Limit).
 Summary:	Header files for powercap library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki powercap
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for powercap library.
